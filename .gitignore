@@ -1,0 +1,21 @@
+# --- Maven Build Artifacts ---
+# This matches 'target/' in the root AND 'Geo-ID/target/'
+target/
+*.log
+*.class
+
+# --- Eclipse STS Specifics ---
+# Matches 'Geo-ID/bin/' created by STS
+bin/
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+
+# --- OS System Files ---
+.DS_Store
+Thumbs.db
+
+# --- Spring Boot ---
+help.md
