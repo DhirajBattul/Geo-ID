@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.practice.zipId.dto.AddressResponse;
+import com.practice.zipId.dto.GetAddressResponse;
 import com.practice.zipId.model.UserAddress;
 import com.practice.zipId.service.ZipService;
 
@@ -23,17 +24,17 @@ public class AddressController {
 	 
 	@PostMapping("create")
 	public ResponseEntity<AddressResponse> createZipId(@RequestBody UserAddress address){
-		UserAddress addressSaved= service.createZipId(address);
-		return ResponseEntity.ok(new AddressResponse(addressSaved.getZipId()));
+		
+		return ResponseEntity.ok(service.createZipId(address));
 	}
 	
 	@GetMapping("address/{zipId}")
-	public ResponseEntity<UserAddress> getAddressById(@PathVariable String zipId) {
-		
+	public ResponseEntity<GetAddressResponse> getAddressById(@PathVariable String zipId) {
+	
 		 
 		return ResponseEntity.ok(service.getAddressById(zipId));
+				
+	
 	}
-	
-	
 	
 }
